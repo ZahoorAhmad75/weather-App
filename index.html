@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <!--
+        CHANGE: The CSS file was named "sttyle.css" (typo). It is now "style.css",
+        so this link was updated to match the new file name.
+    -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Search area: the city name is typed here and sent to the API by script.js -->
+        <div class="header">
+            <div class="search-box">
+                <input type="text" placeholder="Enter your location" class="input-box">
+
+                <!--
+                    CHANGE: The search icon used to come from a Font Awesome kit that was never added
+                    (so no icon showed up). It is now a small inline SVG drawn right here,
+                    so no kit, no extra link and no internet is needed for the icon.
+                -->
+                <button id="searchBtn" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!--
+            Shown when the city is not found or something goes wrong (wrong API key, no internet).
+            CHANGE: The 404 picture used a placeholder link ("paste img link"), so it never loaded.
+            It is now an inline SVG icon, and the text has an id so script.js can show different messages.
+        -->
+        <div class="location-not-found">
+            <h1 id="error-text">Sorry, Location not found!!!</h1>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" fill="#e6f5fb" stroke="#6b6b6b" stroke-width="4"></circle>
+                <path d="M60 32v34" stroke="#6b6b6b" stroke-width="8" stroke-linecap="round"></path>
+                <circle cx="60" cy="86" r="5" fill="#6b6b6b"></circle>
+            </svg>
+        </div>
+
+        <!-- Weather result. Hidden until script.js gets data from the API -->
+        <div class="weather-body">
+            <!-- The weather picture comes from OpenWeatherMap itself (script.js sets the src) -->
+            <img src="" alt="Weather Image" class="weather-img">
+            <div class="weather-box">
+                <p class="temperature">0<sup>°C</sup></p>
+                <p class="description">Light Rain</p>
+            </div>
+            <div class="weather-details">
+                <div class="humidity">
+                    <!-- CHANGE: Font Awesome droplet icon replaced with an inline SVG -->
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"></path>
+                    </svg>
+                    <div class="text">
+                        <span id="humidity">45%</span>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="wind">
+                    <!-- CHANGE: Font Awesome wind icon replaced with an inline SVG -->
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 8h10a3 3 0 1 0-3-3"></path>
+                        <path d="M3 12h15a3 3 0 1 1-3 3"></path>
+                        <path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"></path>
+                    </svg>
+                    <div class="text">
+                        <span id="wind-speed">12Km/H</span>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHANGE: The "paste font-awesome kit link here" script line was removed (not needed anymore) -->
+    <script src="script.js"></script>
+</body>
+
+</html>
