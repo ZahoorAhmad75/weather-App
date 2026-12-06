@@ -4,7 +4,7 @@ A weather app built with HTML, CSS and JavaScript. Search for a city and see its
 
 ## Live Demo
 
-https://zahoorahmad75.github.io/weather-app/
+https://zahoorahmad75.github.io/weather-App/
 
 ## Status
 
